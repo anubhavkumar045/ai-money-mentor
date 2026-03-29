@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Advisor</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-container main-wrapper">
+        <header>
+            <h1>AI Financial Advisor 🎯</h1>
+            <p>Get your Money Health Score & personalized action plan.</p>
+        </header>
+
+        <section id="input-section" class="card fade-in">
+            <h2>Your Details</h2>
+            <form id="finance-form">
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" required min="18" placeholder="e.g. 28">
+                </div>
+                <div class="form-group">
+                    <label for="income">Monthly Income (₹)</label>
+                    <input type="number" id="income" required min="0" placeholder="e.g. 80000">
+                </div>
+                <div class="form-group">
+                    <label for="expenses">Monthly Expenses (₹)</label>
+                    <input type="number" id="expenses" required min="0" placeholder="e.g. 40000">
+                </div>
+                <div class="form-group">
+                    <label for="savings">Current Savings (₹) <span class="tooltip" title="Bank balance, FDs, Liquid cash">ℹ️</span></label>
+                    <input type="number" id="savings" required min="0" placeholder="e.g. 200000">
+                </div>
+                <div class="form-group">
+                    <label for="investments">Total Investments (₹) <span class="tooltip" title="Mutual Funds, Stocks, PPF">ℹ️</span></label>
+                    <input type="number" id="investments" required min="0" placeholder="e.g. 300000">
+                </div>
+                <div class="form-group">
+                    <label for="emi">Monthly EMI (₹)</label>
+                    <input type="number" id="emi" required min="0" placeholder="e.g. 15000">
+                </div>
+                <div class="form-group">
+                    <label for="loan">Total Outstanding Loan (₹)</label>
+                    <input type="number" id="loan" required min="0" placeholder="e.g. 500000">
+                </div>
+                
+                <button type="submit" class="primary-btn">Analyze My Finances 🚀</button>
+            </form>
+        </section>
+
+        <section id="result-section" class="hidden">
+            <h2 class="result-title">Your Financial Report 📊</h2>
+            
+            <div class="score-card card fade-in delay-1">
+                <h3>Money Health Score</h3>
+                <div class="score-ring">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                      <path class="circle-bg"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <path class="circle" id="score-circle"
+                        stroke-dasharray="0, 100"
+                        d="M18 2.0845
+                          a 15.9155 15.9155 0 0 1 0 31.831
+                          a 15.9155 15.9155 0 0 1 0 -31.831"
+                      />
+                      <text x="18" y="20.35" class="percentage" id="score-text">0/100</text>
+                    </svg>
+                </div>
+                <p id="score-summary" class="summary-text"></p>
+            </div>
+
+            <div class="analysis-grid">
+                <div class="card fade-in delay-2">
+                    <h3>⚠️ Key Problems</h3>
+                    <ul id="key-problems" class="list warning-list"></ul>
+                </div>
+
+                <div class="card fade-in delay-3">
+                    <h3>📈 Action Plan</h3>
+                    <ul id="action-plan" class="list action-list"></ul>
+                </div>
+                
+                <div class="card full-width fade-in delay-4">
+                    <h3>💡 Suggested Monthly Strategy</h3>
+                    <div class="strategy-stats">
+                        <div class="stat-box">
+                            <span class="label">Living Expenses Target</span>
+                            <span class="value" id="target-expenses">₹0</span>
+                            <span class="sub" id="actual-expenses">Currently: </span>
+                        </div>
+                        <div class="stat-box highlight">
+                            <span class="label">Suggested Monthly SIP</span>
+                            <span class="value" id="target-sip">₹0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="label">Emergency Fund Target</span>
+                            <span class="value" id="target-emergency">₹0</span>
+                            <span class="sub" id="actual-emergency">Currently: </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="recalculate-btn" class="secondary-btn fade-in delay-5">Recalculate 🔄</button>
+        </section>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
